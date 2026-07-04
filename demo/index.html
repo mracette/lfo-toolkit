@@ -259,7 +259,8 @@
             'input[name="direction"]:checked'
           ).value;
         }
-        if (wave.extras.includes("dutyCycle")) options.dutyCycle = v("dutyCycle");
+        if (wave.extras.includes("dutyCycle"))
+          options.dutyCycle = v("dutyCycle");
         if (wave.extras.includes("seed")) options.seed = v("seed");
         return options;
       }
@@ -304,7 +305,8 @@
         }
         ctx.stroke();
 
-        const tNow = (((performance.now() - start) / 1000) % xMax + xMax) % xMax;
+        const tNow =
+          ((((performance.now() - start) / 1000) % xMax) + xMax) % xMax;
         ctx.fillStyle = "#fff";
         ctx.beginPath();
         ctx.arc(toX(tNow), toY(fn(tNow)), 5, 0, 2 * Math.PI);
