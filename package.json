@@ -1,0 +1,64 @@
+{
+  "name": "lfo-toolkit",
+  "version": "0.1.0",
+  "description": "Bounded, deterministic LFO waveforms for gamedev and creative coding.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22"
+  },
+  "packageManager": "pnpm@11.8.0",
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "plots": "tsx scripts/plots.ts",
+    "demo": "pnpm build && serve .",
+    "prepublishOnly": "pnpm typecheck && pnpm test && pnpm build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mracette/lfo-toolkit.git"
+  },
+  "homepage": "https://github.com/mracette/lfo-toolkit#readme",
+  "bugs": "https://github.com/mracette/lfo-toolkit/issues",
+  "keywords": [
+    "lfo",
+    "oscillator",
+    "waveform",
+    "modulation",
+    "gamedev",
+    "creative-coding",
+    "generative",
+    "animation",
+    "noise"
+  ],
+  "author": "Mark Racette <markracette@gmail.com>",
+  "license": "MIT",
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.1.0",
+    "eslint": "^10.6.0",
+    "eslint-config-prettier": "^10.1.8",
+    "prettier": "^3.9.4",
+    "serve": "^14.2.6",
+    "tsx": "^4.22.5",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.62.1",
+    "vitest": "^4.1.9"
+  }
+}
